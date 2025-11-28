@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Feedback Form</title>
+</head>
+<body>
+
+<h2>Course Feedback</h2>
+
+<form id="feedbackForm">
+    <label>Name:</label><br>
+    <input type="text" id="name"><br><br>
+
+    <label>Course:</label><br>
+    <input type="text" id="course"><br><br>
+
+    <label>Rating (1–5):</label><br>
+    <input type="number" id="rating" min="1" max="5"><br><br>
+
+    <label>Comments:</label><br>
+    <textarea id="comments"></textarea><br><br>
+
+    <label>Upload File:</label><br>
+    <input type="file" id="file"><br><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<p id="successMsg" style="color: green; display: none;">Feedback submitted successfully!</p>
+
+<script>
+document.getElementById("feedbackForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    // Inputs
+    let name = document.getElementById("name").value.trim();
+    let course = document.getElementById("course").value.trim();
+    let rating = document.getElementById("rating").value;
+    let comments = document.getElementById("comments").value.trim();
+    let file = document.getElementById("file").files[0];
+
+    // Validation
+    if (!name || !course || !rating || rating < 1 || rating > 5) {
+        alert("Please fill all required fields correctly.");
+        return;
+    }
+
+    // Log form data
+    console.log({
+        name,
+        course,
+        rating,
+        comments,
+        file: file ? file.name : "No file uploaded"
+    });
+
+    // Success message
+    document.getElementById("successMsg").style.display = "block";
+
+    // Clear form
+    document.getElementById("feedbackForm").reset();
+});
+</script>
+
+</body>
+</html>
